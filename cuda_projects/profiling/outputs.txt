@@ -25,7 +25,7 @@ pass: cad@nvidia123
 	Kernal time: 0.882912 ms
 	c[100] = 300.000000
 
-5. (in nsys_tezt.txt)
+5. (in nsys_text.txt)
 
 	cuda_gpu_kern_sum:
 		vecAdd(...) 	0.18 ms

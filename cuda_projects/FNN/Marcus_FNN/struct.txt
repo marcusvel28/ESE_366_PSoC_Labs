@@ -1,0 +1,107 @@
+FNN_CUDA_MV/
+├── data
+├── fnn
+├── include
+│   ├── activation.cuh
+│   ├── cuda_utils.cuh
+│   ├── dataset.h
+│   ├── loss.cuh
+│   ├── matrix_operations.cuh
+│   └── neural_network.cuh
+├── main.cu
+├── main.o
+├── Makefile
+├── outputs
+│   ├── baseline
+│   │   ├── block_16
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   ├── block_32
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   └── block_8
+│   │       ├── figures
+│   │       │   ├── accuracy.png
+│   │       │   ├── accuracy.svg
+│   │       │   ├── classifications.png
+│   │       │   ├── classifications.svg
+│   │       │   ├── loss.png
+│   │       │   └── loss.svg
+│   │       ├── metrics.csv
+│   │       ├── predictions.csv
+│   │       ├── test_digits.pgm
+│   │       └── test_digits.png
+│   └── optimized
+│       ├── block_16
+│       │   ├── figures
+│       │   │   ├── accuracy.png
+│       │   │   ├── accuracy.svg
+│       │   │   ├── classifications.png
+│       │   │   ├── classifications.svg
+│       │   │   ├── loss.png
+│       │   │   └── loss.svg
+│       │   ├── metrics.csv
+│       │   ├── predictions.csv
+│       │   ├── test_digits.pgm
+│       │   └── test_digits.png
+│       ├── block_32
+│       │   ├── figures
+│       │   │   ├── accuracy.png
+│       │   │   ├── accuracy.svg
+│       │   │   ├── classifications.png
+│       │   │   ├── classifications.svg
+│       │   │   ├── loss.png
+│       │   │   └── loss.svg
+│       │   ├── metrics.csv
+│       │   ├── predictions.csv
+│       │   ├── test_digits.pgm
+│       │   └── test_digits.png
+│       └── block_8
+│           ├── figures
+│           │   ├── accuracy.png
+│           │   ├── accuracy.svg
+│           │   ├── classifications.png
+│           │   ├── classifications.svg
+│           │   ├── loss.png
+│           │   └── loss.svg
+│           ├── metrics.csv
+│           ├── predictions.csv
+│           ├── test_digits.pgm
+│           └── test_digits.png
+├── scripts
+│   ├── download_mnist.sh
+│   ├── plot_all.sh
+│   ├── plot.py
+│   ├── plot.sh
+│   └── run_all.sh
+└── src
+    ├── activation.cu
+    ├── activation.o
+    ├── dataset.cpp
+    ├── dataset.o
+    ├── loss.cu
+    ├── loss.o
+    ├── matrix_operations.cu
+    ├── matrix_operations.o
+    ├── neural_network.cu
+    └── neural_network.o
+
+19 directories, 85 files
