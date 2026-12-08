@@ -1,0 +1,8 @@
+Test on GPU:
+python3 project3/run.py --quick --synthetic
+
+Test with MNIST:
+python3 project3/run.py --quick --data data
+
+Experiment:
+python3 project3/run.py --data data --nsight

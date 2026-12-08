@@ -1,0 +1,197 @@
+{
+  "cost": -0.0013835011884364406,
+  "transfer_scale": 1.25,
+  "estimated_ms": 1.262147875,
+  "transfer_ms": 0.142482875,
+  "crossings": 2,
+  "serial_compute_ms": 1.1196650000000001,
+  "suitability": 6.20530958435447,
+  "operations": {
+    "forward_matmul_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_bias_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_relu_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_matmul_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_bias_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_relu_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_matmul_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "forward_bias_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "softmax": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "output_delta": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "transpose_activation_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "weight_gradient_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "bias_gradient_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "transpose_weights_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "delta_matmul_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "relu_backward_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "transpose_activation_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "weight_gradient_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "bias_gradient_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "transpose_weights_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "delta_matmul_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "relu_backward_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "transpose_activation_0": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "weight_gradient_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "bias_gradient_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_weights_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_biases_1": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_weights_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_biases_2": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_weights_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    },
+    "sgd_biases_3": {
+      "device": "GPU",
+      "tile": 16,
+      "threads": 128,
+      "unroll": 4
+    }
+  }
+}

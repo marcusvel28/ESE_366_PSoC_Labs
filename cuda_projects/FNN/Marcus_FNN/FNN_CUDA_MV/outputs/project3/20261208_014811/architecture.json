@@ -1,0 +1,15 @@
+{
+  "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "major": 8,
+  "minor": 6,
+  "sm_count": 20,
+  "warp_size": 32,
+  "max_threads_per_block": 1024,
+  "max_threads_per_sm": 1536,
+  "registers_per_sm": 65536,
+  "registers_per_block": 65536,
+  "shared_memory_per_block": 49152,
+  "shared_memory_per_sm": 102400,
+  "l2_cache_bytes": 1572864,
+  "integrated": false
+}
