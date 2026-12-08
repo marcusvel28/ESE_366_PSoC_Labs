@@ -5,4 +5,6 @@ Test with MNIST:
 python3 project3/run.py --quick --data data
 
 Experiment:
-python3 project3/run.py --data data --nsight
+python3 project3/run.py --quick --synthetic
+python3 project3/run.py --data data --epochs 5 --limit 4096 --nsight
+python3 project3/run.py --data data --epochs 20 --nsight
