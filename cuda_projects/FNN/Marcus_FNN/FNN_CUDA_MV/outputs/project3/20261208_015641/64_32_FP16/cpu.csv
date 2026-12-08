@@ -1,2 +1,0 @@
-epoch_ms,batch_ms,test_accuracy,batches,htod_bytes,dtoh_bytes,htod_calls,dtoh_calls
-1643.61,12.8407,0.8655,640,0,0,0,0

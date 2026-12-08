@@ -1,4 +1,0 @@
-h1,h2,precision,experiment,epoch_ms,batch_ms,test_accuracy,batches,htod_bytes,dtoh_bytes,htod_calls,dtoh_calls
-128,64,FP32,cpu,14.2119,3.55298,0.03125,4,0,0,0,0
-128,64,FP32,gpu_reference,1.86132,0.465329,0.03125,4,406528,0,8,0
-128,64,FP32,sa_1.00,3.06505,0.766262,0.03125,4,598016,163840,15,12

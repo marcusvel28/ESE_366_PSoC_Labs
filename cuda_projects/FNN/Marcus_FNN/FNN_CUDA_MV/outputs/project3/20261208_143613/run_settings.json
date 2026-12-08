@@ -1,0 +1,13 @@
+{
+  "data": "/home/CAD09/cuda_projects/ESE_366_MV/cuda_projects/FNN/Marcus_FNN/FNN_CUDA_MV/data",
+  "epochs": 1,
+  "batch": 32,
+  "limit": 128,
+  "quick": true,
+  "synthetic": true,
+  "profile_only": false,
+  "no_build": false,
+  "steps": 2500,
+  "output": "/home/CAD09/cuda_projects/ESE_366_MV/cuda_projects/FNN/Marcus_FNN/FNN_CUDA_MV/outputs/project3/20261208_143613",
+  "nsight": false
+}

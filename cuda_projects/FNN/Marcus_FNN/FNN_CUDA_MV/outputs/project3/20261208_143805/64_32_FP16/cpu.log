@@ -1,0 +1,6 @@
+epoch 1 ms=2974.3
+epoch 2 ms=2818.26
+epoch 3 ms=2727.14
+epoch 4 ms=2701.97
+epoch 5 ms=2703.71
+mean_epoch_ms=2785.08 test_accuracy=0.8653

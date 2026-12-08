@@ -1,0 +1,67 @@
+epoch 1 ms=4.04027
+mean_epoch_ms=4.04027 test_accuracy=0.03125
+Collecting data...
+Generating '/tmp/nsys-report-7adb.qdstrm'
+[1/8] [0%                          ] nsys.nsys-rep[1/8] [0%                          ] nsys.nsys-rep[1/8] [11%                         ] nsys.nsys-rep[1/8] [===23%                      ] nsys.nsys-rep[1/8] [======34%                   ] nsys.nsys-rep[1/8] [======35%                   ] nsys.nsys-rep[1/8] [=======36%                  ] nsys.nsys-rep[1/8] [=======37%                  ] nsys.nsys-rep[1/8] [=======38%                  ] nsys.nsys-rep[1/8] [=======39%                  ] nsys.nsys-rep[1/8] [=========46%                ] nsys.nsys-rep[1/8] [=======================96%  ] nsys.nsys-rep[1/8] [========================100%] nsys.nsys-rep[1/8] [========================100%] nsys.nsys-rep
+[2/8] [0%                          ] nsys.sqlite[2/8] [1%                          ] nsys.sqlite[2/8] [2%                          ] nsys.sqlite[2/8] [3%                          ] nsys.sqlite[2/8] [4%                          ] nsys.sqlite[2/8] [5%                          ] nsys.sqlite[2/8] [6%                          ] nsys.sqlite[2/8] [7%                          ] nsys.sqlite[2/8] [8%                          ] nsys.sqlite[2/8] [9%                          ] nsys.sqlite[2/8] [10%                         ] nsys.sqlite[2/8] [11%                         ] nsys.sqlite[2/8] [12%                         ] nsys.sqlite[2/8] [13%                         ] nsys.sqlite[2/8] [14%                         ] nsys.sqlite[2/8] [=15%                        ] nsys.sqlite[2/8] [=16%                        ] nsys.sqlite[2/8] [=17%                        ] nsys.sqlite[2/8] [==18%                       ] nsys.sqlite[2/8] [==19%                       ] nsys.sqlite[2/8] [==20%                       ] nsys.sqlite[2/8] [==21%                       ] nsys.sqlite[2/8] [===22%                      ] nsys.sqlite[2/8] [===23%                      ] nsys.sqlite[2/8] [===24%                      ] nsys.sqlite[2/8] [====25%                     ] nsys.sqlite[2/8] [====26%                     ] nsys.sqlite[2/8] [====27%                     ] nsys.sqlite[2/8] [====28%                     ] nsys.sqlite[2/8] [=====29%                    ] nsys.sqlite[2/8] [=====30%                    ] nsys.sqlite[2/8] [=====31%                    ] nsys.sqlite[2/8] [=====32%                    ] nsys.sqlite[2/8] [======33%                   ] nsys.sqlite[2/8] [======34%                   ] nsys.sqlite[2/8] [======35%                   ] nsys.sqlite[2/8] [=======36%                  ] nsys.sqlite[2/8] [=======37%                  ] nsys.sqlite[2/8] [=======38%                  ] nsys.sqlite[2/8] [=======39%                  ] nsys.sqlite[2/8] [========40%                 ] nsys.sqlite[2/8] [========41%                 ] nsys.sqlite[2/8] [========42%                 ] nsys.sqlite[2/8] [=========43%                ] nsys.sqlite[2/8] [=========44%                ] nsys.sqlite[2/8] [=========45%                ] nsys.sqlite[2/8] [=========46%                ] nsys.sqlite[2/8] [==========47%               ] nsys.sqlite[2/8] [==========48%               ] nsys.sqlite[2/8] [==========49%               ] nsys.sqlite[2/8] [===========50%              ] nsys.sqlite[2/8] [===========51%              ] nsys.sqlite[2/8] [===========52%              ] nsys.sqlite[2/8] [===========53%              ] nsys.sqlite[2/8] [============54%             ] nsys.sqlite[2/8] [============55%             ] nsys.sqlite[2/8] [============56%             ] nsys.sqlite[2/8] [============57%             ] nsys.sqlite[2/8] [=============58%            ] nsys.sqlite[2/8] [=============59%            ] nsys.sqlite[2/8] [=============60%            ] nsys.sqlite[2/8] [==============61%           ] nsys.sqlite[2/8] [==============62%           ] nsys.sqlite[2/8] [==============63%           ] nsys.sqlite[2/8] [==============64%           ] nsys.sqlite[2/8] [===============65%          ] nsys.sqlite[2/8] [===============66%          ] nsys.sqlite[2/8] [===============67%          ] nsys.sqlite[2/8] [================68%         ] nsys.sqlite[2/8] [================69%         ] nsys.sqlite[2/8] [================70%         ] nsys.sqlite[2/8] [================71%         ] nsys.sqlite[2/8] [=================72%        ] nsys.sqlite[2/8] [=================73%        ] nsys.sqlite[2/8] [=================74%        ] nsys.sqlite[2/8] [==================75%       ] nsys.sqlite[2/8] [==================76%       ] nsys.sqlite[2/8] [==================77%       ] nsys.sqlite[2/8] [==================78%       ] nsys.sqlite[2/8] [===================79%      ] nsys.sqlite[2/8] [===================80%      ] nsys.sqlite[2/8] [===================81%      ] nsys.sqlite[2/8] [===================82%      ] nsys.sqlite[2/8] [====================83%     ] nsys.sqlite[2/8] [====================84%     ] nsys.sqlite[2/8] [====================85%     ] nsys.sqlite[2/8] [=====================86%    ] nsys.sqlite[2/8] [=====================87%    ] nsys.sqlite[2/8] [=====================88%    ] nsys.sqlite[2/8] [=====================89%    ] nsys.sqlite[2/8] [======================90%   ] nsys.sqlite[2/8] [======================91%   ] nsys.sqlite[2/8] [======================92%   ] nsys.sqlite[2/8] [=======================93%  ] nsys.sqlite[2/8] [=======================94%  ] nsys.sqlite[2/8] [=======================95%  ] nsys.sqlite[2/8] [=======================96%  ] nsys.sqlite[2/8] [========================97% ] nsys.sqlite[2/8] [========================98% ] nsys.sqlite[2/8] [========================99% ] nsys.sqlite[2/8] [========================100%] nsys.sqlite[2/8] [========================100%] nsys.sqlite
+SKIPPED: /home/CAD09/cuda_projects/ESE_366_MV/cuda_projects/FNN/Marcus_FNN/FNN_CUDA_MV/outputs/project3/20261208_144249/nsys.sqlite does not contain NV Tools Extension (NVTX) data.
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)       Name     
+ --------  ---------------  ---------  -----------  -----------  --------  ----------  -----------  --------------
+     52.9       56,001,792          9  6,222,421.3  3,860,320.0    29,856  29,889,440  9,818,362.0  poll          
+     42.8       45,353,120      1,489     30,458.8      3,104.0     1,056   3,990,432    204,181.4  ioctl         
+      1.0        1,108,320          9    123,146.7     42,784.0    20,512     770,080    243,638.1  sem_wait      
+      1.0        1,093,056         22     49,684.4     11,744.0     4,256     246,784     82,566.4  open          
+      1.0        1,029,568         63     16,342.3     10,656.0     4,736      73,600     13,809.1  mmap          
+      0.3          364,192         22     16,554.2     10,688.0     3,840     101,408     20,443.7  fopen         
+      0.3          270,208         15     18,013.9      2,976.0     1,312     214,912     54,524.1  read          
+      0.2          161,824          1    161,824.0    161,824.0   161,824     161,824          0.0  pthread_create
+      0.1           97,568          4     24,392.0     18,400.0       992      59,776     28,370.0  fgets         
+      0.1           76,960         11      6,996.4      5,024.0     2,944      25,920      6,660.0  write         
+      0.1           74,336         46      1,616.0      1,248.0       992       3,200        731.1  fcntl         
+      0.1           59,904         10      5,990.4      4,320.0     3,360      20,512      5,179.5  fclose        
+      0.0           45,600          1     45,600.0     45,600.0    45,600      45,600          0.0  open64        
+      0.0           35,328          2     17,664.0     17,664.0    10,912      24,416      9,548.8  fwrite        
+      0.0           25,984          1     25,984.0     25,984.0    25,984      25,984          0.0  socket        
+      0.0           25,664          1     25,664.0     25,664.0    25,664      25,664          0.0  connect       
+      0.0           18,848          2      9,424.0      9,424.0     8,096      10,752      1,878.1  munmap        
+      0.0           17,120          1     17,120.0     17,120.0    17,120      17,120          0.0  pipe2         
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)    Med (ns)   Min (ns)   Max (ns)   StdDev (ns)            Name         
+ --------  ---------------  ---------  -----------  ---------  --------  ----------  ------------  ----------------------
+     90.4       81,837,664         52  1,573,801.2    7,792.0     4,928  81,181,888  11,256,168.7  cudaMalloc            
+      4.4        3,990,336        182     21,924.9   10,800.0     7,680   1,627,872     120,068.7  cudaLaunchKernel      
+      3.1        2,833,472         27    104,943.4   87,616.0    12,128     231,456      80,931.4  cudaMemcpy            
+      1.5        1,384,640         52     26,627.7    6,096.0     2,496     389,056      80,603.2  cudaFree              
+      0.5          469,056          3    156,352.0  192,160.0    33,696     243,200     109,245.8  cudaDeviceSynchronize 
+      0.0            3,296          1      3,296.0    3,296.0     3,296       3,296           0.0  cuModuleGetLoadingMode
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                        Name                                      
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  --------------------------------------------------------------------------------
+     57.4        2,015,392         49  41,130.4  17,280.0     9,504   163,456     43,185.3  void tiled<float, (int)16, (int)4>(const T1 *, const T1 *, T1 *, int, int, int) 
+     27.1          951,008         84  11,321.5   9,520.0     7,392    45,504      6,902.3  void linear<float>(int, const T1 *, const T1 *, T1 *, int, int, int, int, float)
+     15.5          543,264         49  11,087.0   9,760.0     8,608    25,472      3,791.1  void two_d<float>(int, const T1 *, const T1 *, T1 *, int, int, int)             
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     97.7          298,720     25  11,948.8   2,112.0     1,472    52,320     14,562.8  [CUDA memcpy Host-to-Device]
+      2.3            7,168      2   3,584.0   3,584.0     3,552     3,616         45.3  [CUDA memcpy Device-to-Host]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+      1.684     25     0.067     0.003     0.000     0.401        0.110  [CUDA memcpy Host-to-Device]
+      0.003      2     0.001     0.001     0.001     0.001        0.000  [CUDA memcpy Device-to-Host]
+
+Generated:
+    /home/CAD09/cuda_projects/ESE_366_MV/cuda_projects/FNN/Marcus_FNN/FNN_CUDA_MV/outputs/project3/20261208_144249/nsys.nsys-rep
+    /home/CAD09/cuda_projects/ESE_366_MV/cuda_projects/FNN/Marcus_FNN/FNN_CUDA_MV/outputs/project3/20261208_144249/nsys.sqlite
