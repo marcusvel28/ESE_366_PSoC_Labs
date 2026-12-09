@@ -1,0 +1,1113 @@
+.
+├── data
+│   └── mnist
+│       ├── t10k-images-idx3-ubyte
+│       ├── t10k-images-idx3-ubyte.gz
+│       ├── t10k-labels-idx1-ubyte
+│       ├── t10k-labels-idx1-ubyte.gz
+│       ├── train-images-idx3-ubyte
+│       ├── train-images-idx3-ubyte.gz
+│       ├── train-labels-idx1-ubyte
+│       └── train-labels-idx1-ubyte.gz
+├── fnn
+├── include
+│   ├── activation.cuh
+│   ├── cuda_utils.cuh
+│   ├── dataset.h
+│   ├── loss.cuh
+│   ├── matrix_operations.cuh
+│   └── neural_network.cuh
+├── main.cu
+├── main.o
+├── Makefile
+├── outputs
+│   ├── baseline
+│   │   ├── block_16
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   ├── block_32
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   └── block_8
+│   │       ├── figures
+│   │       │   ├── accuracy.png
+│   │       │   ├── accuracy.svg
+│   │       │   ├── classifications.png
+│   │       │   ├── classifications.svg
+│   │       │   ├── loss.png
+│   │       │   └── loss.svg
+│   │       ├── metrics.csv
+│   │       ├── predictions.csv
+│   │       ├── test_digits.pgm
+│   │       └── test_digits.png
+│   ├── optimized
+│   │   ├── block_16
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   ├── block_32
+│   │   │   ├── figures
+│   │   │   │   ├── accuracy.png
+│   │   │   │   ├── accuracy.svg
+│   │   │   │   ├── classifications.png
+│   │   │   │   ├── classifications.svg
+│   │   │   │   ├── loss.png
+│   │   │   │   └── loss.svg
+│   │   │   ├── metrics.csv
+│   │   │   ├── predictions.csv
+│   │   │   ├── test_digits.pgm
+│   │   │   └── test_digits.png
+│   │   └── block_8
+│   │       ├── figures
+│   │       │   ├── accuracy.png
+│   │       │   ├── accuracy.svg
+│   │       │   ├── classifications.png
+│   │       │   ├── classifications.svg
+│   │       │   ├── loss.png
+│   │       │   └── loss.svg
+│   │       ├── metrics.csv
+│   │       ├── predictions.csv
+│   │       ├── test_digits.pgm
+│   │       └── test_digits.png
+│   └── project3
+│       ├── 20261208_143613
+│       │   ├── 128_64_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   └── sa_1.00.txt
+│       │   ├── architecture.json
+│       │   ├── communication.csv
+│       │   ├── kernel_resources.csv
+│       │   ├── run_settings.json
+│       │   └── summary.csv
+│       ├── 20261208_143702
+│       │   ├── 128_64_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   └── sa_1.00.txt
+│       │   ├── architecture.json
+│       │   ├── communication.csv
+│       │   ├── kernel_resources.csv
+│       │   ├── run_settings.json
+│       │   └── summary.csv
+│       ├── 20261208_143805
+│       │   ├── 128_64_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 128_64_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 256_128_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 256_128_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 64_32_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 64_32_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── architecture.json
+│       │   ├── communication.csv
+│       │   ├── kernel_resources.csv
+│       │   ├── ncu.log
+│       │   ├── nsys.log
+│       │   ├── nsys.nsys-rep
+│       │   ├── nsys.sqlite
+│       │   ├── run_settings.json
+│       │   └── summary.csv
+│       ├── 20261208_144249
+│       │   ├── 128_64_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── nodes.csv
+│       │   │   └── node_weights.csv
+│       │   ├── 64_32_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 64_32_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── architecture.json
+│       │   ├── communication.csv
+│       │   ├── kernel_resources.csv
+│       │   ├── ncu.log
+│       │   ├── nsys.log
+│       │   ├── nsys.nsys-rep
+│       │   ├── nsys.sqlite
+│       │   ├── run_settings.json
+│       │   └── summary.csv
+│       ├── 20261208_151054
+│       │   ├── 128_64_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 128_64_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 256_128_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 256_128_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 64_32_FP16
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── 64_32_FP32
+│       │   │   ├── cpu.csv
+│       │   │   ├── cpu.log
+│       │   │   ├── edge_weights.csv
+│       │   │   ├── gpu_16_128_4.csv
+│       │   │   ├── gpu_16_128_4.log
+│       │   │   ├── gpu_16_192_4.csv
+│       │   │   ├── gpu_16_192_4.log
+│       │   │   ├── gpu_16_256_0.csv
+│       │   │   ├── gpu_16_256_0.log
+│       │   │   ├── gpu_16_256_1.csv
+│       │   │   ├── gpu_16_256_1.log
+│       │   │   ├── gpu_16_256_4.csv
+│       │   │   ├── gpu_16_256_4.log
+│       │   │   ├── gpu_16_320_4.csv
+│       │   │   ├── gpu_16_320_4.log
+│       │   │   ├── gpu_16_32_4.csv
+│       │   │   ├── gpu_16_32_4.log
+│       │   │   ├── gpu_16_64_4.csv
+│       │   │   ├── gpu_16_64_4.log
+│       │   │   ├── gpu_32_256_0.csv
+│       │   │   ├── gpu_32_256_0.log
+│       │   │   ├── gpu_32_256_1.csv
+│       │   │   ├── gpu_32_256_1.log
+│       │   │   ├── gpu_32_256_4.csv
+│       │   │   ├── gpu_32_256_4.log
+│       │   │   ├── gpu_8_256_0.csv
+│       │   │   ├── gpu_8_256_0.log
+│       │   │   ├── gpu_8_256_1.csv
+│       │   │   ├── gpu_8_256_1.log
+│       │   │   ├── gpu_8_256_4.csv
+│       │   │   ├── gpu_8_256_4.log
+│       │   │   ├── gpu_reference.csv
+│       │   │   ├── gpu_reference.log
+│       │   │   ├── launch_0.75.csv
+│       │   │   ├── launch_0.75.json
+│       │   │   ├── launch_0.75.log
+│       │   │   ├── launch_0.75.txt
+│       │   │   ├── launch_1.25.csv
+│       │   │   ├── launch_1.25.json
+│       │   │   ├── launch_1.25.log
+│       │   │   ├── launch_1.25.txt
+│       │   │   ├── nodes.csv
+│       │   │   ├── node_weights.csv
+│       │   │   ├── sa_0.75_convergence.csv
+│       │   │   ├── sa_0.75.csv
+│       │   │   ├── sa_0.75.json
+│       │   │   ├── sa_0.75.log
+│       │   │   ├── sa_0.75.txt
+│       │   │   ├── sa_1.00_convergence.csv
+│       │   │   ├── sa_1.00.csv
+│       │   │   ├── sa_1.00.json
+│       │   │   ├── sa_1.00.log
+│       │   │   ├── sa_1.00.txt
+│       │   │   ├── sa_1.25_convergence.csv
+│       │   │   ├── sa_1.25.csv
+│       │   │   ├── sa_1.25.json
+│       │   │   ├── sa_1.25.log
+│       │   │   └── sa_1.25.txt
+│       │   ├── architecture.json
+│       │   ├── communication.csv
+│       │   ├── kernel_resources.csv
+│       │   ├── run_settings.json
+│       │   └── summary.csv
+│       └── figures
+│           ├── process_graph_detailed.pdf
+│           ├── process_graph_detailed.png
+│           ├── process_graph_detailed.svg
+│           ├── process_graph_general.pdf
+│           ├── process_graph_general.png
+│           └── process_graph_general.svg
+├── project3
+│   ├── engine.cu
+│   ├── notes.txt
+│   ├── plot_graph.py
+│   ├── __pycache__
+│   │   ├── run.cpython-310.pyc
+│   │   └── run.cpython-314.pyc
+│   └── run.py
+├── project3_jetson_results.tar.gz
+├── scripts
+│   ├── download_mnist.sh
+│   ├── plot_all.sh
+│   ├── plot.py
+│   ├── plot.sh
+│   └── run_all.sh
+├── src
+│   ├── activation.cu
+│   ├── activation.o
+│   ├── dataset.o
+│   ├── loss.cu
+│   ├── loss.o
+│   ├── matrix_operations.cu
+│   ├── matrix_operations.o
+│   ├── neural_network.cu
+│   └── neural_network.o
+└── struct.txt
+
+46 directories, 1064 files

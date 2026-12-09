@@ -1,381 +1,1053 @@
+#!/usr/bin/env python3
+"""Project 3: measured CPU/GPU partitioning of the 31-operation FNN.
 
-import csv
-from pathlib import Path
+Quick test:
+    python3 project3/run.py --quick --synthetic
 
-import numpy as np
-import matplotlib.pyplot as plt
-from PIL import Image
+Full MNIST:
+    python3 project3/run.py --data data --nsight
+
+Requires nvcc and a CUDA device.
+FP16 uses half storage and FP32 arithmetic.
+Accuracy is measured after training, not constrained in annealing.
+Sensitivity covers transfer cost and launch geometry.
+GPU reference is reconstructed, not the original Project 2 executable.
+The engine executes operations one after another, so the cost function
+estimates a serial schedule; the estimate is stored next to the measurement.
+"""
 
 import argparse
+import os
+import csv
+import json
+import math
+import random
+import statistics
+import subprocess
+import time
+import shutil
+from pathlib import Path
 
-# Project directories
-ROOT = Path(__file__).resolve().parent.parent
-
-parser = argparse.ArgumentParser()
-
-parser.add_argument(
-    "--mode",
-    choices=["baseline", "optimized"],
-    required=True
-)
-
-parser.add_argument(
-    "--block",
-    type=int,
-    choices=[8, 16, 32],
-    required=True
-)
-
-args = parser.parse_args()
-
-OUTPUTS = (
-    ROOT / "outputs" /
-    args.mode /
-    f"block_{args.block}"
-)
-
-FIGURES = OUTPUTS / "figures"
-
-METRICS = OUTPUTS / "metrics.csv"
-PREDICTIONS = OUTPUTS / "predictions.csv"
-
-DIGITS_PGM = OUTPUTS / "test_digits.pgm"
-DIGITS_PNG = OUTPUTS / "test_digits.png"
-
-FIGURES.mkdir(parents=True, exist_ok=True)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OUT = ROOT / "outputs/project3"
+BUILD = OUT / ".build"
+BIN = BUILD / "fnn_p3"
 
 
-# Plot configuration
-DIGIT_SIZE = 28
-GRID_COLS = 10
-NUM_EXAMPLES = 3
+def csv_write(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.size": 10,
-    "axes.labelsize": 10,
-    "axes.titlesize": 11,
-    "legend.fontsize": 9,
-    "axes.linewidth": 0.8,
-    "lines.linewidth": 1.5,
-    "savefig.dpi": 300,
-    "pdf.fonttype": 42,
-    "svg.fonttype": "none"
-})
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
 
 
-def save_figure(fig, name):
-    # Save each figure in raster and vector formats.
-    for ext in ("png", "svg"):
-        path = FIGURES / f"{name}.{ext}"
-        fig.savefig(path, bbox_inches="tight")
-
-    plt.close(fig)
-    print(f"Saved {name} (PNG, SVG)")
-
-
-def load_csv(path):
-    with open(path, newline="") as f:
+def read_csv(path):
+    with path.open() as f:
         return list(csv.DictReader(f))
 
 
-def load_digit_sheet():
-    # Convert the original PGM contact sheet to PNG.
-    image = Image.open(DIGITS_PGM).convert("L")
+def graph(h1, h2, batch, width):
+    nodes, edges, shapes = [], [], {}
+    B, dims = batch, [784, h1, h2, 10]
 
-    image.save(DIGITS_PNG)
-    print(f"Saved {DIGITS_PNG.relative_to(ROOT)}")
+    def external(name, size):
+        shapes[name] = size
+        return name
 
-    return np.asarray(image)
+    def add(name, op, m, n, k, inputs, output, flops, mem, special=0):
+        shapes[name] = output
 
-
-def plot_metrics():
-    data = load_csv(METRICS)
-
-    if not data:
-        raise RuntimeError("No training metrics found.")
-
-    epochs = np.array([
-        int(r["epoch"]) for r in data
-    ])
-
-    train_loss = np.array([
-        float(r["train_loss"]) for r in data
-    ])
-
-    val_loss = np.array([
-        float(r["val_loss"]) for r in data
-    ])
-
-    train_acc = 100 * np.array([
-        float(r["train_accuracy"]) for r in data
-    ])
-
-    val_acc = 100 * np.array([
-        float(r["val_accuracy"]) for r in data
-    ])
-
-    # Training and validation accuracy.
-    fig, ax = plt.subplots(figsize=(5.5, 3.5))
-
-    ax.plot(
-        epochs, train_acc,
-        "k-", marker="o", markersize=3,
-        label="Training"
-    )
-
-    ax.plot(
-        epochs, val_acc,
-        "k--", marker="s", markersize=3,
-        label="Validation"
-    )
-
-    ax.set_xlabel("Epoch")
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_title("Classification Accuracy")
-
-    ax.grid(True, alpha=0.2)
-    ax.legend(frameon=False)
-
-    fig.tight_layout()
-    save_figure(fig, "accuracy")
-
-    # Training and validation cross-entropy loss.
-    fig, ax = plt.subplots(figsize=(5.5, 3.5))
-
-    ax.plot(
-        epochs, train_loss,
-        "k-", marker="o", markersize=3,
-        label="Training"
-    )
-
-    ax.plot(
-        epochs, val_loss,
-        "k--", marker="s", markersize=3,
-        label="Validation"
-    )
-
-    ax.set_xlabel("Epoch")
-    ax.set_ylabel("Cross-Entropy Loss")
-    ax.set_title("Training and Validation Loss")
-
-    ax.grid(True, alpha=0.2)
-    ax.legend(frameon=False)
-
-    fig.tight_layout()
-    save_figure(fig, "loss")
-
-
-def select_examples(data, count=NUM_EXAMPLES):
-    selected = []
-    seen_labels = set()
-
-    # Prefer examples with different true labels.
-    for row in data:
-        label = int(row["true_label"])
-
-        if label not in seen_labels:
-            selected.append(row)
-            seen_labels.add(label)
-
-        if len(selected) == count:
-            return selected
-
-    # Fill remaining positions if necessary.
-    for row in data:
-        if row not in selected:
-            selected.append(row)
-
-        if len(selected) == count:
-            break
-
-    return selected
-
-
-def crop_digit(image, index):
-    gx = index % GRID_COLS
-    gy = index // GRID_COLS
-
-    x0 = gx * DIGIT_SIZE
-    y0 = gy * DIGIT_SIZE
-
-    digit = image[
-        y0:y0 + DIGIT_SIZE,
-        x0:x0 + DIGIT_SIZE
-    ]
-
-    if digit.shape != (DIGIT_SIZE, DIGIT_SIZE):
-        raise ValueError(
-            f"Digit index {index} is missing from the contact sheet."
-        )
-
-    return digit
-
-
-def plot_classifications(image):
-    data = load_csv(PREDICTIONS)
-
-    # Only use predictions corresponding to images
-    # available in the 10x10 contact sheet
-    data = [
-        row for row in data
-        if int(row["index"]) < 100
-    ]
-
-
-    if not data:
-        raise RuntimeError("No prediction records found.")
-
-    correct = [
-        row for row in data
-        if int(row["true_label"]) == int(row["predicted_label"])
-    ]
-
-    incorrect = [
-        row for row in data
-        if int(row["true_label"]) != int(row["predicted_label"])
-    ]
-
-    groups = []
-
-    if correct:
-        groups.append((
-            "Correct Classifications",
-            select_examples(correct)
+        nodes.append(dict(
+            node=name,
+            operation=op,
+            M=m, N=n, K=k,
+            elements=output,
+            flops=flops,
+            logical_bytes=mem * width,
+            special_ops=special
         ))
 
-    if incorrect:
-        groups.append((
-            "Incorrect Classifications",
-            select_examples(incorrect)
-        ))
+        for src in inputs:
+            edges.append(dict(
+                source=src,
+                destination=name,
+                bytes=shapes[src] * width,
+                exchanges=1
+            ))
 
-    nrows = len(groups)
-    ncols = max(len(items) for _, items in groups)
+        return name
 
-    fig, axes = plt.subplots(
-        nrows,
-        ncols,
-        figsize=(2.1 * ncols, 2.7 * nrows),
-        squeeze=False
+    def mm(name, m, n, k, a, b):
+        return add(
+            name, "matmul", m, n, k, [a, b],
+            m*n, 2*m*n*k, m*k+k*n+m*n
+        )
+
+    def tr(name, m, n, a):
+        return add(
+            name, "transpose", m, n, 0,
+            [a], m*n, 0, 2*m*n
+        )
+
+    a = {0: external("input", B*784)}
+    target = external("targets", B*10)
+
+    w = {
+        i: external(f"weights_{i}", dims[i-1]*dims[i])
+        for i in range(1, 4)
+    }
+
+    b = {
+        i: external(f"biases_{i}", dims[i])
+        for i in range(1, 4)
+    }
+
+    # Forward propagation
+    for i in range(1, 4):
+        k, n = dims[i-1:i+1]
+
+        z = mm(
+            f"forward_matmul_{i}", B, n, k,
+            a[i-1], w[i]
+        )
+
+        a[i] = add(
+            f"forward_bias_{i}", "bias", B, n, 0,
+            [z, b[i]], B*n, B*n, 2*B*n+n
+        )
+
+        if i < 3:
+            a[i] = add(
+                f"forward_relu_{i}", "relu", B, n, 0,
+                [a[i]], B*n, B*n, 2*B*n
+            )
+
+    p = add(
+        "softmax", "softmax", B, 10, 0,
+        [a[3]], B*10, 30*B, 30*B, 20*B
     )
 
-    panel = 0
+    d = {
+        3: add(
+            "output_delta", "delta", B, 10, 0,
+            [p, target], B*10, B*10, 30*B
+        )
+    }
 
-    for row_idx, (group_name, items) in enumerate(groups):
-        for col_idx in range(ncols):
-            ax = axes[row_idx, col_idx]
+    dw, db = {}, {}
 
-            if col_idx >= len(items):
-                ax.axis("off")
-                continue
+    # Backward propagation
+    for i in (3, 2, 1):
+        k, n = dims[i-1:i+1]
 
-            item = items[col_idx]
+        if i < 3:
+            q = dims[i+1]
 
-            index = int(item["index"])
-            true_label = int(item["true_label"])
-            pred_label = int(item["predicted_label"])
-
-            digit = crop_digit(image, index)
-
-            ax.imshow(
-                digit,
-                cmap="gray",
-                vmin=0,
-                vmax=255,
-                interpolation="nearest"
+            tw = tr(
+                f"transpose_weights_{i+1}",
+                n, q, w[i+1]
             )
 
-            ax.set_xticks([])
-            ax.set_yticks([])
-
-            # Thin borders and alphabetical panel labels.
-            for spine in ax.spines.values():
-                spine.set_color("black")
-                spine.set_linewidth(0.8)
-
-            ax.set_title(
-                f"({chr(97 + panel)})",
-                loc="left",
-                fontsize=10,
-                pad=5
+            raw = mm(
+                f"delta_matmul_{i}",
+                B, n, q, d[i+1], tw
             )
 
-            ax.set_xlabel(
-                f"True: {true_label}\nPredicted: {pred_label}",
-                fontsize=9,
-                labelpad=7
+            d[i] = add(
+                f"relu_backward_{i}", "relu_backward",
+                B, n, 0, [raw, a[i]],
+                B*n, B*n, 3*B*n
             )
 
-            panel += 1
-
-    # Use row headings when both correct and incorrect samples exist.
-    if nrows == 2:
-        fig.subplots_adjust(
-            left=0.08,
-            right=0.98,
-            top=0.85,
-            bottom=0.10,
-            wspace=0.35,
-            hspace=0.9
+        ta = tr(
+            f"transpose_activation_{i-1}",
+            B, k, a[i-1]
         )
 
-        fig.text(
-            0.5, 0.96,
-            groups[0][0],
-            ha="center",
-            va="center",
-            fontsize=11
+        dw[i] = mm(
+            f"weight_gradient_{i}",
+            k, n, B, ta, d[i]
         )
 
-        fig.text(
-            0.5, 0.50,
-            groups[1][0],
-            ha="center",
-            va="center",
-            fontsize=11
+        db[i] = add(
+            f"bias_gradient_{i}", "bias_gradient",
+            B, n, 0, [d[i]], n, B*n, B*n+n
         )
 
+    # Parameter updates
+    for i in range(1, 4):
+        for label, source, grad in [
+            ("weights", w[i], dw[i]),
+            ("biases", b[i], db[i])
+        ]:
+            size = shapes[source]
+
+            add(
+                f"sgd_{label}_{i}", "sgd",
+                1, size, 0, [source, grad],
+                size, 2*size, 3*size
+            )
+
+    return nodes, edges
+
+
+def command(args, log=None):
+    cmd = [str(x) for x in args]
+
+    if log:
+        with log.open("w") as f:
+            subprocess.run(
+                cmd, cwd=HERE, stdout=f,
+                stderr=subprocess.STDOUT, check=True
+            )
     else:
-        fig.suptitle(
-            groups[0][0],
-            fontsize=11,
-            y=0.98
+        return subprocess.check_output(
+            cmd, cwd=HERE, text=True
         )
 
-        fig.subplots_adjust(
-            left=0.08,
-            right=0.98,
-            top=0.83,
-            bottom=0.27,
-            wspace=0.35
+
+def build():
+    BUILD.mkdir(parents=True, exist_ok=True)
+
+    nvcc = os.environ.get("NVCC", "nvcc")
+
+    if not shutil.which(nvcc):
+        raise RuntimeError("nvcc not found; load CUDA or set NVCC")
+
+    probe = BUILD / "device_arch.cu"
+    executable = BUILD / "device_arch"
+
+    probe.write_text("""#include <cuda_runtime.h>
+#include <cstdio>
+int main() {
+    cudaDeviceProp p;
+    if (cudaGetDeviceProperties(&p, 0) != cudaSuccess) return 1;
+    printf("%d%d", p.major, p.minor);
+}
+""")
+
+    subprocess.run(
+        [nvcc, str(probe), "-o", str(executable)],
+        check=True
+    )
+
+    arch = subprocess.check_output(
+        [str(executable)], text=True
+    ).strip()
+
+    log = BUILD / "compiler_resources.log"
+
+    with log.open("w") as f:
+        result = subprocess.run([
+            nvcc, "-O3", "-std=c++14",
+            "-arch=sm_" + arch,
+            "--ptxas-options=-v",
+            str(HERE / "engine.cu"),
+            "-o", str(BIN)
+        ], stderr=f)
+
+    if result.returncode:
+        raise RuntimeError("CUDA compilation failed; see " + str(log))
+
+    print("Built for sm_" + arch, flush=True)
+
+
+def geometry(node, cfg, hw, width, resource_table=None):
+    tile, threads, unroll = cfg
+    m, n, k = node["M"], node["N"], node["K"]
+    op = node["operation"]
+
+    if op in ("matmul", "bias", "transpose"):
+        t = tile*tile
+        blocks = math.ceil(m/tile)*math.ceil(n/tile)
+        valid = m*n/(blocks*t)
+    else:
+        t = threads
+
+        items = (
+            m if op == "softmax"
+            else n if op == "bias_gradient"
+            else node["elements"]
         )
 
-    save_figure(fig, "classifications")
+        blocks = math.ceil(items/t)
+        valid = items/(blocks*t)
 
-    accuracy = 100 * len(correct) / len(data)
+    shared = (
+        2*tile*tile*width
+        if op == "matmul" and unroll
+        else 0
+    )
 
-    print(
-        f"Predictions: {len(data)} samples | "
-        f"{len(correct)} correct | "
-        f"{len(incorrect)} incorrect | "
-        f"{accuracy:.2f}% accuracy"
+    barriers = (
+        2*math.ceil(k/tile)
+        if op == "matmul" and unroll
+        else 0
+    )
+
+    warps = math.ceil(t/hw["warp_size"])
+    maxwarps = hw["max_threads_per_sm"] // hw["warp_size"]
+    resident = maxwarps // warps
+
+    if shared:
+        resident = min(
+            resident,
+            hw["shared_memory_per_sm"] // shared
+        )
+
+    occ = min(
+        1,
+        resident*warps/maxwarps,
+        blocks*warps/(hw["sm_count"]*maxwarps)
+    )
+
+    feasible = (
+        t <= hw["max_threads_per_block"]
+        and shared <= hw["shared_memory_per_block"]
+        and resident > 0
+    )
+
+    registers = None
+
+    if resource_table:
+        precision = "FP32" if width == 4 else "FP16"
+
+        if op == "matmul" and unroll:
+            key = (precision, "tiled", tile, unroll, t)
+        elif op in ("matmul", "bias", "transpose"):
+            key = (precision, "two_d", tile, 0, t)
+        else:
+            key = (precision, "linear", 0, 0, t)
+
+        r = resource_table.get(key)
+
+        if r:
+            registers = int(r["registers_per_thread"])
+            shared = int(r["shared_bytes"])
+            resident = int(r["resident_blocks_per_sm"])
+
+            feasible = (
+                feasible
+                and t <= int(r["max_threads_per_block"])
+                and resident > 0
+            )
+
+            occ = min(
+                1,
+                resident*warps/maxwarps,
+                blocks*warps/(hw["sm_count"]*maxwarps)
+            )
+
+    return dict(
+        threads=t,
+        blocks=blocks,
+        valid_fraction=valid,
+        shared_bytes=shared,
+        registers_per_thread=registers,
+        registers_per_block=(
+            None if registers is None else registers*t
+        ),
+        barriers=barriers,
+        occupancy_upper_bound=occ,
+        feasible=feasible,
+        l2_logical_ratio=(
+            node["logical_bytes"] / max(hw["l2_cache_bytes"], 1)
+        )
+    )
+
+
+def profile(case, args, hw, nodes, edges, path, resources):
+    h1, h2, precision = case
+    width = 4 if precision == "FP32" else 2
+
+    path.mkdir(parents=True, exist_ok=True)
+
+    # Several profiling epochs average out per-call timing noise.
+    common = [
+        BIN, "--synthetic",
+        "--h1", h1, "--h2", h2,
+        "--batch", args.batch,
+        "--precision", precision,
+        "--epochs", args.profile_epochs,
+        "--limit", args.batch*4
+    ]
+
+    # Measure CPU execution of every process graph node.
+    cpu_file = path / "cpu.csv"
+
+    command(
+        common + ["--device", "CPU", "--profile", cpu_file],
+        path / "cpu.log"
+    )
+
+    cpu = {
+        r["node"]: float(r["ms"])
+        for r in read_csv(cpu_file)
+    }
+
+    timings = {}
+    records = []
+
+    # Search space for GPU launch configurations.
+    configs = [
+        (t, 256, u)
+        for t in (8, 16, 32)
+        for u in (0, 1, 4)
+    ] + [
+        (16, t, 4)
+        for t in (32, 64, 128, 192, 320)
+    ]
+
+    for cfg in configs:
+        tile, threads, unroll = cfg
+
+        if not all(
+            geometry(n, cfg, hw, width, resources)["feasible"]
+            for n in nodes
+        ):
+            continue
+
+        tag = f"{tile}_{threads}_{unroll}"
+        file = path / f"gpu_{tag}.csv"
+
+        try:
+            command(common + [
+                "--tile", tile,
+                "--threads", threads,
+                "--unroll", unroll,
+                "--profile", file
+            ], path / f"gpu_{tag}.log")
+
+        except subprocess.CalledProcessError:
+            print("Skipping failed GPU configuration:", tag, flush=True)
+            continue
+
+        timings[cfg] = {
+            r["node"]: float(r["ms"])
+            for r in read_csv(file)
+        }
+
+        if set(timings[cfg]) != set(cpu):
+            raise RuntimeError("Missing profiled operations")
+
+        for n in nodes:
+            name = n["node"]
+            g = geometry(n, cfg, hw, width, resources)
+
+            # W1N: weighted computational load.
+            load = (
+                n["flops"]
+                + n["logical_bytes"]/width
+                + 4*n["special_ops"]
+            )
+
+            intensity = n["flops"]/max(n["logical_bytes"], 1)
+
+            # W2N: measured GPU speed advantage with
+            # additional architectural suitability terms.
+            speed = cpu[name]/max(timings[cfg][name], 1e-9)
+
+            score = math.log(max(speed, 1e-9)) + .1*(
+                intensity/(1+intensity)
+                + g["valid_fraction"]
+                + g["occupancy_upper_bound"]
+            )
+
+            records.append(dict(
+                node=name,
+                tile=tile,
+                threads_1d=threads,
+                unroll=unroll,
+                cpu_ms=cpu[name],
+                gpu_ms=timings[cfg][name],
+                W1N=load,
+                W2N=score,
+                **g
+            ))
+
+    if not timings or (16, 256, 4) not in timings:
+        raise RuntimeError(
+            "Default GPU configuration failed; inspect profiling logs"
+        )
+
+    csv_write(path / "node_weights.csv", records)
+    csv_write(path / "nodes.csv", nodes)
+
+    # W1E and W2E represent communication volume and intensity.
+    csv_write(path / "edge_weights.csv", [
+        dict(**e, W1E=e["bytes"], W2E=e["exchanges"])
+        for e in edges
+    ])
+
+    return cpu, timings, records
+
+
+def transfer_fn(rows):
+    points = sorted(
+        (
+            int(r["bytes"]),
+            float(r["htod_ms"]),
+            float(r["dtoh_ms"])
+        )
+        for r in rows
+    )
+
+    def estimate(size, direction):
+        col = 1 if direction == "HtoD" else 2
+
+        if size <= points[0][0]:
+            return points[0][col]
+
+        for a, b in zip(points, points[1:]):
+            if size <= b[0]:
+                return (
+                    a[col]
+                    + (b[col]-a[col])
+                    * (size-a[0])/(b[0]-a[0])
+                )
+
+        a, b = points[-2:]
+
+        return max(
+            b[col],
+            b[col] + max(
+                0,
+                (b[col]-a[col])/(b[0]-a[0])
+            )*(size-b[0])
+        )
+
+    return estimate
+
+
+def optimizer(
+    nodes, edges, cpu, timings, records,
+    transfer, scale, seed=42, steps=2500
+):
+    names = [n["node"] for n in nodes]
+    index = {n: i for i, n in enumerate(names)}
+    cfgs = list(timings)
+    baseline = (16, 256, 4)
+
+    metrics = {
+        (
+            r["node"],
+            (r["tile"], r["threads_1d"], r["unroll"])
+        ): r
+        for r in records
+    }
+
+    incoming = {n: [] for n in names}
+
+    for e in edges:
+        incoming[e["destination"]].append(e)
+
+    norm = max(sum(cpu.values()), 1e-9)
+
+    weight_load = sum(
+        r["W1N"]
+        for r in records
+        if (r["tile"], r["threads_1d"], r["unroll"]) == baseline
+    )
+
+    def cost(state):
+        # The engine issues operations one after another, so the
+        # estimate is a serial schedule: compute time plus copies.
+        where = {}
+        copies = set()
+
+        crossing = 0.
+        interactions = 0
+        suitability = 0.
+        execution = 0.
+
+        for n, (dev, cfg) in zip(names, state):
+            for e in incoming[n]:
+                src = e["source"]
+
+                if src in where:
+                    srcdev = where[src]
+                elif src.startswith(("weights_", "biases_")):
+                    # Parameters persist where SGD updates them.
+                    srcdev = state[index["sgd_" + src]][0]
+                else:
+                    srcdev = "CPU"
+
+                if srcdev != dev and (src, dev) not in copies:
+                    copies.add((src, dev))
+                    interactions += 1
+
+                    crossing += scale * transfer(
+                        e["bytes"],
+                        "HtoD" if dev == "GPU" else "DtoH"
+                    )
+
+            r = metrics[n, cfg]
+
+            execution += (
+                cpu[n] if dev == "CPU"
+                else timings[cfg][n]
+            )
+
+            if dev == "GPU":
+                suitability += (
+                    r["W2N"]*r["W1N"]/max(weight_load, 1)
+                )
+
+            where[n] = dev
+
+        total = execution + crossing
+
+        # Cost function adapted from the reference paper.
+        score = (
+            total/norm
+            + .10*crossing/norm
+            + .002*interactions/max(len(edges), 1)
+            - .002*suitability
+        )
+
+        return score, dict(
+            estimated_ms=total,
+            transfer_ms=crossing,
+            crossings=interactions,
+            serial_compute_ms=execution,
+            suitability=suitability
+        )
+
+    # Simulated annealing.
+    rng = random.Random(seed)
+
+    def initial(dev, cfg):
+        return [(dev, cfg) for n in names]
+
+    candidates = [initial("CPU", baseline)] + [
+        initial("GPU", c) for c in cfgs
+    ]
+
+    current = min(candidates, key=lambda s: cost(s)[0])
+    cur = cost(current)[0]
+
+    best = current[:]
+    bestval = cur
+    trace = []
+
+    for i in range(steps):
+        temp = .08*(.0001/.08)**(i/max(steps-1, 1))
+
+        trial = current[:]
+        j = rng.randrange(len(names))
+        dev, cfg = trial[j]
+
+        # Either change device assignment or GPU parameters.
+        if rng.random() < .35:
+            trial[j] = (
+                "CPU" if dev == "GPU" else "GPU",
+                cfg
+            )
+        else:
+            trial[j] = (dev, rng.choice(cfgs))
+
+        val = cost(trial)[0]
+
+        if val < cur or rng.random() < math.exp(
+            min(0, (cur-val)/temp)
+        ):
+            current, cur = trial, val
+
+        if cur < bestval:
+            best, bestval = current[:], cur
+
+        if i % 25 == 0 or i == steps-1:
+            trace.append(dict(
+                iteration=i,
+                current=cur,
+                best=bestval,
+                temperature=temp
+            ))
+
+    return names, best, bestval, cost(best)[1], trace
+
+
+def benchmark(case, args, path, name, extra, predicted=""):
+    h1, h2, precision = case
+    runs = []
+
+    for k in range(args.repeat):
+        result = path / f"{name}_run{k}.csv"
+
+        cmd = [
+            BIN,
+            "--data", args.data,
+            "--h1", h1,
+            "--h2", h2,
+            "--batch", args.batch,
+            "--precision", precision,
+            "--epochs", args.epochs,
+            "--out", result
+        ]
+
+        if args.synthetic:
+            cmd += ["--synthetic"]
+
+        if args.limit:
+            cmd += ["--limit", args.limit]
+
+        command(cmd + extra, path / f"{name}_run{k}.log")
+        runs.append({
+            key: float(v)
+            for key, v in read_csv(result)[0].items()
+        })
+
+    # Report the median run; keep the spread to show timing noise.
+    row = {
+        key: statistics.median(r[key] for r in runs)
+        for key in runs[0]
+    }
+
+    for key in row:
+        if key.endswith(("bytes", "calls")) or key == "batches":
+            row[key] = int(row[key])
+
+    row["epoch_ms_min"] = min(r["epoch_ms"] for r in runs)
+    row["epoch_ms_max"] = max(r["epoch_ms"] for r in runs)
+    row["repeats"] = len(runs)
+    row["predicted_batch_ms"] = predicted
+
+    csv_write(path / f"{name}.csv", [row])
+    print(name, row, flush=True)
+
+    return dict(
+        h1=h1,
+        h2=h2,
+        precision=precision,
+        experiment=name,
+        **row
     )
 
 
 def main():
-    print("Generating FNN figures...\n")
+    p = argparse.ArgumentParser(description=__doc__)
 
-    # Plot training history.
-    plot_metrics()
+    p.add_argument("--data", type=Path, default=ROOT/"data")
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--batch", type=int, default=32)
 
-    # Export the original digit grid and prepare its pixels.
-    image = load_digit_sheet()
+    p.add_argument(
+        "--limit", type=int, default=0,
+        help="Limit training images; 0 uses 48000"
+    )
 
-    # Plot representative classification examples.
-    plot_classifications(image)
+    p.add_argument(
+        "--quick", action="store_true",
+        help="One size/precision, 1 epoch, 128 training examples"
+    )
 
-    print(f"\nAll figures saved to: {FIGURES}")
+    p.add_argument(
+        "--synthetic", action="store_true",
+        help="Smoke test only, not MNIST evidence"
+    )
+
+    p.add_argument("--profile-only", action="store_true")
+    p.add_argument("--no-build", action="store_true")
+    p.add_argument("--steps", type=int, default=2500)
+
+    p.add_argument(
+        "--repeat", type=int, default=3,
+        help="Timed runs per benchmark; the median is reported"
+    )
+
+    p.add_argument(
+        "--profile-epochs", type=int, default=5,
+        help="Epochs used to average per-operation profiling times"
+    )
+
+    p.add_argument(
+        "--output", type=Path,
+        default=OUT/time.strftime("%Y%m%d_%H%M%S")
+    )
+
+    p.add_argument(
+        "--nsight", action="store_true",
+        help="Attempt additional Nsight reports if tools are installed"
+    )
+
+    args = p.parse_args()
+    args.data = args.data.resolve()
+    out = args.output.resolve()
+
+    if args.quick:
+        args.epochs = 1
+        args.limit = args.batch*4
+        args.repeat = 1
+        args.profile_epochs = 1
+
+    if min(args.epochs, args.batch, args.steps,
+           args.repeat, args.profile_epochs) < 1:
+        p.error("positive epochs, batch, steps and repeats required")
+
+    if not args.no_build:
+        build()
+
+    out.mkdir(parents=True, exist_ok=True)
+
+    # Query actual hardware specifications.
+    hw = json.loads(command([BIN, "--device-query"]))
+
+    (out/"architecture.json").write_text(
+        json.dumps(hw, indent=2)
+    )
+
+    (out/"run_settings.json").write_text(
+        json.dumps(vars(args), default=str, indent=2)
+    )
+
+    # Query compiled kernel resource requirements.
+    (out/"kernel_resources.csv").write_text(
+        command([BIN, "--kernel-resources"])
+    )
+
+    resources = {
+        (
+            r["precision"],
+            r["kind"],
+            int(r["tile"]),
+            int(r["unroll"]),
+            int(r["threads"])
+        ): r
+        for r in read_csv(out/"kernel_resources.csv")
+    }
+
+    # Measure actual communication costs.
+    (out/"communication.csv").write_text(
+        command([BIN, "--copy-bench"])
+    )
+
+    transfer = transfer_fn(
+        read_csv(out/"communication.csv")
+    )
+
+    # Optional Nsight profiling.
+    if args.nsight:
+        extra = [
+            str(BIN), "--synthetic",
+            "--epochs", "1", "--limit", "128"
+        ]
+
+        for tool, opts in [
+            (
+                "nsys",
+                [
+                    "profile", "--stats=true",
+                    "--force-overwrite=true",
+                    "-o", str(out/"nsys")
+                ]
+            ),
+            (
+                "ncu",
+                ["--set", "basic", "--launch-count", "31", "--csv"]
+            )
+        ]:
+            if shutil.which(tool):
+                try:
+                    command(
+                        [tool]+opts+extra,
+                        out/f"{tool}.log"
+                    )
+                except subprocess.CalledProcessError:
+                    print(
+                        f"{tool} failed; see log "
+                        "(permissions/tool support may be required)",
+                        flush=True
+                    )
+            else:
+                print(f"{tool} not installed", flush=True)
+
+    # Matrix size and precision experiments.
+    cases = (
+        [(128, 64, "FP32")]
+        if args.quick
+        else [
+            (a, b, p)
+            for a, b in [(64,32), (128,64), (256,128)]
+            for p in ("FP32", "FP16")
+        ]
+    )
+
+    summary = []
+
+    for case in cases:
+        h1, h2, precision = case
+        print("\nCase:", case, flush=True)
+
+        path = out/f"{h1}_{h2}_{precision}"
+
+        nodes, edges = graph(
+            h1, h2, args.batch,
+            4 if precision == "FP32" else 2
+        )
+
+        assert len(nodes) == 31
+
+        cpu, timings, records = profile(
+            case, args, hw, nodes, edges, path, resources
+        )
+
+        # CPU and original-style GPU reference configurations.
+        if not args.profile_only:
+            for name, extra in [
+                ("cpu", ["--device", "CPU"]),
+                (
+                    "gpu_reference",
+                    ["--tile", "16", "--threads", "256", "--unroll", "4"]
+                )
+            ]:
+                summary.append(
+                    benchmark(case, args, path, name, extra)
+                )
+
+                csv_write(out/"summary.csv", summary)
+
+        # Simulated annealing and communication sensitivity.
+        for scale in ([1.] if args.quick else [.75, 1., 1.25]):
+            names, best, score, parts, trace = optimizer(
+                nodes, edges, cpu, timings, records,
+                transfer, scale, steps=args.steps
+            )
+
+            tag = f"sa_{scale:.2f}"
+            plan = path/f"{tag}.txt"
+
+            plan.write_text("".join(
+                f"{n} {d} {c[0]} {c[1]} {c[2]}\n"
+                for n, (d, c) in zip(names, best)
+            ))
+
+            (path/f"{tag}.json").write_text(
+                json.dumps(dict(
+                    cost=score,
+                    transfer_scale=scale,
+                    **parts,
+                    operations={
+                        n: dict(
+                            device=d,
+                            tile=c[0],
+                            threads=c[1],
+                            unroll=c[2]
+                        )
+                        for n, (d, c) in zip(names, best)
+                    }
+                ), indent=2)
+            )
+
+            csv_write(
+                path/f"{tag}_convergence.csv",
+                trace
+            )
+
+            if not args.profile_only:
+                summary.append(
+                    benchmark(
+                        case, args, path, tag,
+                        ["--plan", plan],
+                        predicted=parts["estimated_ms"]
+                    )
+                )
+
+                csv_write(out/"summary.csv", summary)
+
+        # Launch geometry sensitivity: -25% and +25%.
+        if not args.quick and not args.profile_only:
+            base = json.loads(
+                (path/"sa_1.00.json").read_text()
+            )["operations"]
+
+            for factor in (.75, 1.25):
+                tag = f"launch_{factor:.2f}"
+                options = {}
+
+                for name, v in base.items():
+                    node = next(
+                        n for n in nodes if n["node"] == name
+                    )
+
+                    tiles = [
+                        t for t in (6,8,10,12,16,20,24,32)
+                        if t*t <= hw["max_threads_per_block"]
+                    ]
+
+                    tile = min(
+                        tiles,
+                        key=lambda t: abs(t-v["tile"]*factor)
+                    )
+
+                    threads = max(
+                        1,
+                        min(
+                            hw["max_threads_per_block"],
+                            round(v["threads"]*factor)
+                        )
+                    )
+
+                    if node["operation"] not in (
+                        "matmul", "bias", "transpose"
+                    ):
+                        tile = v["tile"]
+                    else:
+                        threads = v["threads"]
+
+                    if v["device"] == "CPU":
+                        tile, threads = v["tile"], v["threads"]
+
+                    cfg = (tile, threads, v["unroll"])
+
+                    if (
+                        v["device"] == "GPU"
+                        and not geometry(
+                            node, cfg, hw,
+                            4 if precision == "FP32" else 2,
+                            resources
+                        )["feasible"]
+                    ):
+                        tile, threads = v["tile"], v["threads"]
+
+                    options[name] = dict(
+                        device=v["device"],
+                        tile=tile,
+                        threads=threads,
+                        unroll=v["unroll"]
+                    )
+
+                plan = path/f"{tag}.txt"
+
+                plan.write_text("".join(
+                    f"{n} {v['device']} {v['tile']} "
+                    f"{v['threads']} {v['unroll']}\n"
+                    for n, v in options.items()
+                ))
+
+                (path/f"{tag}.json").write_text(
+                    json.dumps(options, indent=2)
+                )
+
+                try:
+                    summary.append(
+                        benchmark(
+                            case, args, path, tag,
+                            ["--plan", plan]
+                        )
+                    )
+
+                    csv_write(out/"summary.csv", summary)
+
+                except subprocess.CalledProcessError:
+                    print(
+                        f"{tag} failed on target; see log",
+                        flush=True
+                    )
+
+    print("Results:", out)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+epoch 1 ms=971.712
+epoch 2 ms=689.747
+epoch 3 ms=670.266
+epoch 4 ms=666.344
+epoch 5 ms=667.112
+epoch 6 ms=665.696
+epoch 7 ms=664.013
+epoch 8 ms=664.622
+epoch 9 ms=664.566
+epoch 10 ms=666.823
+epoch 11 ms=666.662
+epoch 12 ms=674.714
+epoch 13 ms=666.36
+epoch 14 ms=666.931
+epoch 15 ms=665.41
+epoch 16 ms=693.44
+epoch 17 ms=669.958
+epoch 18 ms=666.163
+epoch 19 ms=667.041
+epoch 20 ms=665.2
+mean_epoch_ms=684.639 test_accuracy=0.9716

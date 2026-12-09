@@ -1,0 +1,145 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi32ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi32ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 4096 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi32ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi32ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 4096 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi24ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi24ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 2304 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi24ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi24ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 2304 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi20ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi20ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 1600 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi20ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi20ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 1600 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi16ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi16ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 1024 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi16ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi16ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 1024 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi12ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi12ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers, 576 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi12ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi12ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers, 576 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi10ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi10ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 400 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi10ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi10ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 400 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi8ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi8ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 256 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi8ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi8ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 256 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi6ELi4EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi6ELi4EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 1 barriers, 144 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledI6__halfLi6ELi1EEvPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledI6__halfLi6ELi1EEvPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 144 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5two_dI6__halfEviPKT_S3_PS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5two_dI6__halfEviPKT_S3_PS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 396 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z6linearI6__halfEviPKT_S3_PS1_iiiif' for 'sm_87'
+ptxas info    : Function properties for _Z6linearI6__halfEviPKT_S3_PS1_iiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 404 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z5tiledIfLi32ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi32ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 8192 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi32ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi32ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 8192 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi24ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi24ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 4608 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi24ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi24ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 4608 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi20ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi20ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 3200 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi20ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi20ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 3200 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi16ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi16ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 2048 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi16ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi16ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 2048 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi12ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi12ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 1152 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi12ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi12ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 1152 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi10ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi10ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 800 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi10ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi10ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 800 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi8ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi8ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 512 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi8ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi8ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 512 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi6ELi4EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi6ELi4EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 288 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5tiledIfLi6ELi1EEvPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5tiledIfLi6ELi1EEvPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 288 bytes smem, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5two_dIfEviPKT_S2_PS0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z5two_dIfEviPKT_S2_PS0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 396 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z6linearIfEviPKT_S2_PS0_iiiif' for 'sm_87'
+ptxas info    : Function properties for _Z6linearIfEviPKT_S2_PS0_iiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 404 bytes cmem[0], 48 bytes cmem[2]
