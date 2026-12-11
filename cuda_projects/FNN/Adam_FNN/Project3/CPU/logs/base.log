@@ -1,0 +1,184 @@
+--- gpu_mnist
+Epoch 1/3  loss 2.0618  test accuracy 0.7867  train time 115.9 ms
+Epoch 2/3  loss 1.9630  test accuracy 0.9022  train time 118.0 ms
+Epoch 3/3  loss 1.9458  test accuracy 0.9138  train time 115.5 ms
+--- gpu_cifar
+Epoch 1/3  loss 1.9265  test accuracy 0.3776  train time 932.3 ms
+Epoch 2/3  loss 1.7505  test accuracy 0.4113  train time 922.2 ms
+Epoch 3/3  loss 1.6759  test accuracy 0.4257  train time 925.1 ms
+--- cpu_mnist
+CPU-only MNIST, 1 thread(s)
+Epoch 1/3  loss 2.0618  test accuracy 0.7867  train time 1520.2 ms
+  node             layer avg us/batch    calls
+  forward              0       1378.4      600
+  forward              1         50.5      600
+  softmax_delta        1         20.5      600
+  transpose_W          1          0.8      600
+  delta_backward       0         19.1      600
+  transpose_in         0        119.9      600
+  transpose_in         1          7.5      600
+  weight_update        0        896.4      600
+  weight_update        1         31.0      600
+  bias_update          0          7.4      600
+  bias_update          1          1.2      600
+  sum of nodes                 2532.8
+Epoch 2/3  loss 1.9631  test accuracy 0.9021  train time 1520.3 ms
+  node             layer avg us/batch    calls
+  forward              0       1375.4      600
+  forward              1         50.6      600
+  softmax_delta        1         20.8      600
+  transpose_W          1          0.8      600
+  delta_backward       0         19.1      600
+  transpose_in         0        119.1      600
+  transpose_in         1          7.6      600
+  weight_update        0        900.2      600
+  weight_update        1         31.0      600
+  bias_update          0          7.2      600
+  bias_update          1          1.2      600
+  sum of nodes                 2532.9
+Epoch 3/3  loss 1.9458  test accuracy 0.9140  train time 1519.7 ms
+  node             layer avg us/batch    calls
+  forward              0       1375.8      600
+  forward              1         50.6      600
+  softmax_delta        1         20.5      600
+  transpose_W          1          0.8      600
+  delta_backward       0         19.2      600
+  transpose_in         0        118.7      600
+  transpose_in         1          8.0      600
+  weight_update        0        898.9      600
+  weight_update        1         31.1      600
+  bias_update          0          7.2      600
+  bias_update          1          1.2      600
+  sum of nodes                 2532.0
+--- cpu_mnist_omp
+CPU-only MNIST, 6 thread(s)
+Epoch 1/3  loss 2.0618  test accuracy 0.7867  train time 383.3 ms
+  node             layer avg us/batch    calls
+  forward              0        262.2      600
+  forward              1         12.4      600
+  softmax_delta        1          6.8      600
+  transpose_W          1          3.1      600
+  delta_backward       0          7.3      600
+  transpose_in         0         87.4      600
+  transpose_in         1         10.0      600
+  weight_update        0        228.3      600
+  weight_update        1         12.0      600
+  bias_update          0          7.3      600
+  bias_update          1          1.2      600
+  sum of nodes                  638.0
+Epoch 2/3  loss 1.9631  test accuracy 0.9021  train time 385.2 ms
+  node             layer avg us/batch    calls
+  forward              0        265.1      600
+  forward              1         12.8      600
+  softmax_delta        1          6.7      600
+  transpose_W          1          3.1      600
+  delta_backward       0          7.5      600
+  transpose_in         0         86.2      600
+  transpose_in         1          8.5      600
+  weight_update        0        229.1      600
+  weight_update        1         13.3      600
+  bias_update          0          7.7      600
+  bias_update          1          1.2      600
+  sum of nodes                  641.2
+Epoch 3/3  loss 1.9458  test accuracy 0.9140  train time 390.9 ms
+  node             layer avg us/batch    calls
+  forward              0        266.8      600
+  forward              1         12.5      600
+  softmax_delta        1          6.6      600
+  transpose_W          1          3.2      600
+  delta_backward       0          8.0      600
+  transpose_in         0         87.0      600
+  transpose_in         1          7.8      600
+  weight_update        0        238.2      600
+  weight_update        1         12.0      600
+  bias_update          0          7.3      600
+  bias_update          1          1.2      600
+  sum of nodes                  650.6
+--- cpu_cifar
+CPU-only CIFAR, 1 thread(s)
+Epoch 1/3  loss 1.9264  test accuracy 0.3801  train time 21292.7 ms
+  node             layer avg us/batch    calls
+  forward              0      21807.8      500
+  forward              1        203.0      500
+  softmax_delta        1         22.3      500
+  transpose_W          1          3.9      500
+  delta_backward       0         80.1      500
+  transpose_in         0       1251.1      500
+  transpose_in         1         44.0      500
+  weight_update        0      18975.7      500
+  weight_update        1        123.5      500
+  bias_update          0         70.5      500
+  bias_update          1          1.2      500
+  sum of nodes                42583.2
+Epoch 2/3  loss 1.7507  test accuracy 0.4101  train time 21257.7 ms
+  node             layer avg us/batch    calls
+  forward              0      21760.7      500
+  forward              1        203.8      500
+  softmax_delta        1         22.1      500
+  transpose_W          1          3.9      500
+  delta_backward       0         80.2      500
+  transpose_in         0       1245.7      500
+  transpose_in         1         43.9      500
+  weight_update        0      18957.8      500
+  weight_update        1        123.3      500
+  bias_update          0         70.6      500
+  bias_update          1          1.2      500
+  sum of nodes                42513.3
+Epoch 3/3  loss 1.6762  test accuracy 0.4251  train time 21258.3 ms
+  node             layer avg us/batch    calls
+  forward              0      21765.2      500
+  forward              1        202.9      500
+  softmax_delta        1         22.1      500
+  transpose_W          1          4.0      500
+  delta_backward       0         80.0      500
+  transpose_in         0       1244.6      500
+  transpose_in         1         44.0      500
+  weight_update        0      18955.9      500
+  weight_update        1        123.6      500
+  bias_update          0         70.7      500
+  bias_update          1          1.2      500
+  sum of nodes                42514.3
+--- cpu_cifar_omp
+CPU-only CIFAR, 6 thread(s)
+Epoch 1/3  loss 1.9264  test accuracy 0.3801  train time 6239.7 ms
+  node             layer avg us/batch    calls
+  forward              0       7615.8      500
+  forward              1         50.8      500
+  softmax_delta        1          8.1      500
+  transpose_W          1          4.4      500
+  delta_backward       0         18.3      500
+  transpose_in         0        717.5      500
+  transpose_in         1         60.9      500
+  weight_update        0       3884.2      500
+  weight_update        1         44.0      500
+  bias_update          0         71.9      500
+  bias_update          1          1.5      500
+  sum of nodes                12477.5
+Epoch 2/3  loss 1.7507  test accuracy 0.4101  train time 6354.9 ms
+  node             layer avg us/batch    calls
+  forward              0       7766.5      500
+  forward              1         61.3      500
+  softmax_delta        1         11.9      500
+  transpose_W          1          4.6      500
+  delta_backward       0         17.6      500
+  transpose_in         0        748.7      500
+  transpose_in         1         40.9      500
+  weight_update        0       3941.7      500
+  weight_update        1         40.4      500
+  bias_update          0         73.0      500
+  bias_update          1          1.5      500
+  sum of nodes                12708.0
+Epoch 3/3  loss 1.6762  test accuracy 0.4251  train time 6223.5 ms
+  node             layer avg us/batch    calls
+  forward              0       7625.6      500
+  forward              1         50.0      500
+  softmax_delta        1          7.9      500
+  transpose_W          1          4.4      500
+  delta_backward       0         17.6      500
+  transpose_in         0        721.1      500
+  transpose_in         1         34.1      500
+  weight_update        0       3873.1      500
+  weight_update        1         39.2      500
+  bias_update          0         70.7      500
+  bias_update          1          1.4      500
+  sum of nodes                12445.1
