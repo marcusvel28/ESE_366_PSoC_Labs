@@ -1,0 +1,13 @@
+config,binary,epochs,mean_train_ms,final_acc
+base,gpu_mnist,3,116.8,0.9138
+base,gpu_cifar,3,923.7,0.4257
+base,cpu_mnist,3,1520.0,0.9140
+base,cpu_mnist_omp,3,388.0,0.9140
+base,cpu_cifar,3,21258.0,0.4251
+base,cpu_cifar_omp,3,6289.2,0.4251
+base_prof,gpu_mnist,3,162.9,0.9138
+base_prof,gpu_cifar,3,966.0,0.4257
+base_prof,cpu_mnist_omp,3,384.3,0.9140
+base_prof,cpu_cifar_omp,3,6292.0,0.4251
+base_acc,gpu_mnist,5,116.4,0.9246
+base_acc,gpu_cifar,20,921.2,0.4979

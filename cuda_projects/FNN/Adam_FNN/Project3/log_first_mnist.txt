@@ -1,0 +1,5 @@
+Epoch 1/5  loss 2.0618  test accuracy 0.7867  train time 427.8 ms
+Epoch 2/5  loss 1.9630  test accuracy 0.9022  train time 428.3 ms
+Epoch 3/5  loss 1.9458  test accuracy 0.9138  train time 429.2 ms
+Epoch 4/5  loss 1.9379  test accuracy 0.9208  train time 429.1 ms
+Epoch 5/5  loss 1.9323  test accuracy 0.9246  train time 428.0 ms

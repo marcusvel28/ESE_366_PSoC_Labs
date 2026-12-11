@@ -1,0 +1,15 @@
+dataset,MNIST,CIFAR
+cpu_nodes,TW BU1 BU0,TW BU1 BU0
+BS,16,16
+threads_per_block,256,256
+unroll,4,4
+cost,-0.1093,-0.0746
+exhaustive_cost,-0.1093,-0.0746
+SA_hits_of_100,100,100
+t1,0.0506,0.0254
+t2,0.2267,0.2565
+t3,0.3866,0.3565
+t4,0.0,0.0
+cost_all_GPU,0.9624,0.9834
+cost_first_run_partition,0.7567,0.492
+nvcc_flags,-DCPU_TW -DCPU_BU1 -DCPU_BU0,-DCPU_TW -DCPU_BU1 -DCPU_BU0

@@ -1,0 +1,7 @@
+dataset,impl,model_epoch_ms,measured_epoch_ms,err_pct
+MNIST,GPU base,135.6,116.8,16.1
+MNIST,CPU 1T,1519.5,1520.0,-0.0
+MNIST,CPU OMP,383.8,388.0,-1.1
+CIFAR,GPU base,938.2,923.7,1.6
+CIFAR,CPU 1T,21268.5,21258.0,0.0
+CIFAR,CPU OMP,6276.6,6289.2,-0.2

@@ -1,0 +1,14 @@
+dataset,MNIST,CIFAR
+cost,-0.5708,-0.685
+exhaustive_cost,-0.5708,-0.685
+SA_hits_of_100,100,100
+on_chip,F0.A F0.B WU0.A WU0.B,F0.A F0.B WU0.A WU0.B
+off_chip,F1.A F1.B DB.A DB.B WU1.A WU1.B T_in0.t T_in1.t TW.t,F1.A F1.B DB.A DB.B WU1.A WU1.B T_in0.t T_in1.t TW.t
+BS,16,16
+U,4,4
+smem_bytes_per_block,2048,2048
+smem_bytes_per_thread,8.0,8.0
+blocks_per_SM_by_smem,50,50
+modelled_load_MB_per_epoch,7303.4,54304.8
+all_unstaged_MB,52371.5,642949.1
+all_staged_MB,3582.4,42080.8

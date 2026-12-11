@@ -1,0 +1,22 @@
+dataset,MNIST,CIFAR
+partition,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G
+BS,16,16
+threads_per_block_2D,256,256
+TPB_1D,256,256
+unroll,4,4
+cpu_threads,1,1
+sfu,1,0
+iter_us,225.0,1876.3
+epoch_ms,135.0,938.2
+allGPU_baseline_epoch_ms,135.6,938.2
+cpu1_epoch_ms,1519.5,21268.5
+cpu_omp_epoch_ms,383.8,6276.6
+speedup_vs_gpu,1.0,1.0
+speedup_vs_cpu_omp,2.8,6.7
+acc_drop_pred,0.0003,0.0
+n_syncs,0,0
+comm_us,0,0
+sa_cost,0.9968,1.0
+sa_cost_spread_6seeds,0.9968-0.9968,1.0000-1.0000
+exhaustive_placement_cost,0.9968,1.0
+sa_matches_exhaustive_placement,True,True

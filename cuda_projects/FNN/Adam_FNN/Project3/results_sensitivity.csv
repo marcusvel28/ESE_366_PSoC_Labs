@@ -1,0 +1,61 @@
+dataset,kind,param,factor,partition,BS,TPB,U,sa_epoch_ms,speedup_vs_gpu,same_partition_as_nominal,value,change_vs_nominal_pct
+MNIST,arch_param_SA_rerun,dram_bw,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,dram_bw,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,l2_bytes,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,l2_bytes,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,launch_us,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,launch_us,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,sync_cycles,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,sync_cycles,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,xfer_sync_us,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,xfer_sync_us,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,xfer_bw,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,xfer_bw,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,clk_ghz,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,clk_ghz,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,regs_sm,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,regs_sm,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,smem_sm,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,smem_sm,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,warp_sat,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,warp_sat,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,regs_per_u,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,regs_per_u,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,fp16_speedup,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,arch_param_SA_rerun,fp16_speedup,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,135.0,1.0,True,,
+MNIST,tuning_param_fixed_partition,BS,0.75,,,,,175.2,,,8.0,29.8
+MNIST,tuning_param_fixed_partition,BS,1.25,,,,,135.0,,,16.0,0.0
+MNIST,tuning_param_fixed_partition,TPB,0.75,,,,,135.0,,,256.0,0.0
+MNIST,tuning_param_fixed_partition,TPB,1.25,,,,,135.0,,,256.0,0.0
+MNIST,tuning_param_fixed_partition,U,0.75,,,,,135.0,,,4.0,0.0
+MNIST,tuning_param_fixed_partition,U,1.25,,,,,135.0,,,4.0,0.0
+CIFAR,arch_param_SA_rerun,dram_bw,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,dram_bw,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,l2_bytes,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,l2_bytes,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,launch_us,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,launch_us,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,sync_cycles,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,sync_cycles,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,xfer_sync_us,0.75,T_in0:C F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,912.6,1.03,False,,
+CIFAR,arch_param_SA_rerun,xfer_sync_us,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,xfer_bw,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,xfer_bw,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,clk_ghz,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,clk_ghz,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,regs_sm,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,regs_sm,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,smem_sm,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,smem_sm,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,warp_sat,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,warp_sat,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,regs_per_u,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,regs_per_u,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,fp16_speedup,0.75,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,arch_param_SA_rerun,fp16_speedup,1.25,T_in0:G F0:G F1:G SD:G TW:G DB:G T_in1:G WU1:G BU1:G WU0:G BU0:G,16.0,256.0,4.0,938.2,1.0,True,,
+CIFAR,tuning_param_fixed_partition,BS,0.75,,,,,1683.3,,,8.0,79.4
+CIFAR,tuning_param_fixed_partition,BS,1.25,,,,,938.2,,,16.0,0.0
+CIFAR,tuning_param_fixed_partition,TPB,0.75,,,,,938.2,,,256.0,0.0
+CIFAR,tuning_param_fixed_partition,TPB,1.25,,,,,938.2,,,256.0,0.0
+CIFAR,tuning_param_fixed_partition,U,0.75,,,,,938.2,,,4.0,0.0
+CIFAR,tuning_param_fixed_partition,U,1.25,,,,,938.2,,,4.0,0.0

@@ -3,25 +3,35 @@
 // File Name : "main.cu"
 // Title : main
 // Date : 11/11/2026
-// Version : 1.0
+// Version : 1.2
 // Target Hardware : NVIDIA Jetson Orin Nano
 // Author : Adam Roccanova
 //
-// Revision History : Initial version
+// Revision History : 1.1 - sizes overridable with -D, per-node timing hooks (Project 3)
+//                    1.2 - pass host batch pointer; join CPU stream before timing (Project 3)
 //
 //
 //**************************************************************************
 #include <stdio.h>
 #include <stdlib.h>
 #include "neural_network.cuh"
+#include "node_timing.cuh"
 
 // ---------------------------------------------------------------------------
 // Settings
 // ---------------------------------------------------------------------------
+#ifndef BATCH
 #define BATCH   100        // divides both 60000 and 10000, so every batch is full
-#define HIDDEN  64
-#define EPOCHS  5
-#define LR      0.1f
+#endif
+#ifndef HIDDEN
+#define HIDDEN   64
+#endif
+#ifndef EPOCHS
+#define EPOCHS   5
+#endif
+#ifndef LR
+#define LR   0.1f
+#endif
 #define DATA_DIR "data"
 
 // ---------------------------------------------------------------------------
@@ -108,6 +118,18 @@ int main()
     int sizes[] = { dim, HIDDEN, 10 };
     Neural_Network nn = nn_create(sizes, 3, BATCH, LR);
     set_cache_preferences();
+    node_timing_init();
+
+    if (ntr % BATCH != 0 || nte % BATCH != 0) {
+        fprintf(stderr, "BATCH (%d) must divide %d and %d\n", BATCH, ntr, nte);  return 1;
+    }
+#ifdef FAST_MATH
+    const char *fast_tag = "_fast";
+#else
+    const char *fast_tag = "";
+#endif
+    char label[128];
+    snprintf(label, sizeof(label), "%s_B%d_H%d_BS%d_U%d%s", "MNIST", BATCH, HIDDEN, BLOCK_SIZE, UNROLL, fast_tag);
 
     cudaEvent_t t0, t1;
     cudaEventCreate(&t0);  cudaEventCreate(&t1);
@@ -122,20 +144,26 @@ int main()
         for (int b = 0; b < num_batches; b++)
         {
             nn.input = d_xtr + (size_t)b * BATCH * dim;       // this batch (just a pointer offset)
+            nn.input_host = h_xtr + (size_t)b * BATCH * dim;  // same batch on the host (CPU-mapped nodes only)
             const int *labels = d_ytr + b * BATCH;
             forward_propagation(nn);
             backward_propagation(nn, labels);
+            node_timing_collect();                             // no-op unless -DNODE_TIMING
         }
 
+        nn_join();                                             // wait for CPU-mapped nodes (no-op if none)
         cudaEventRecord(t1);
         cudaEventSynchronize(t1);                              // the only sync in the epoch
         float ms;  cudaEventElapsedTime(&ms, t0, t1);
 
         float loss;
         CHECK(cudaMemcpy(&loss, nn.d_loss, sizeof(float), cudaMemcpyDeviceToHost));
+        node_timing_enable(0);
         float acc = evaluate(nn, d_xte, h_yte, nte, dim, d_pred);   // not included in the timing
+        node_timing_enable(1);
         printf("Epoch %d/%d  loss %.4f  test accuracy %.4f  train time %.1f ms\n",
                epoch + 1, EPOCHS, loss / (num_batches * BATCH), acc, ms);
+        node_timing_report(label, "gpu");                     // prints only with -DNODE_TIMING
     }
 
     nn_free(nn);

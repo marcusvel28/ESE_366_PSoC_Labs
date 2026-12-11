@@ -1,0 +1,7 @@
+binary          mean_ms(2..N)      final_acc
+base_mnist              131.6         0.9246
+sa_mnist                276.0         0.9246
+first_mnist             428.6         0.9246
+base_cifar              873.3         0.4979
+sa_cifar                988.2         0.4979
+first_cifar            1292.2         0.4979

@@ -1,0 +1,22 @@
+{
+ "MNIST": {
+  "cpu_nodes": [
+   "TW",
+   "BU1",
+   "BU0"
+  ],
+  "BS": 16,
+  "U": 4,
+  "nvcc_flags": "-DCPU_TW -DCPU_BU1 -DCPU_BU0"
+ },
+ "CIFAR": {
+  "cpu_nodes": [
+   "TW",
+   "BU1",
+   "BU0"
+  ],
+  "BS": 16,
+  "U": 4,
+  "nvcc_flags": "-DCPU_TW -DCPU_BU1 -DCPU_BU0"
+ }
+}

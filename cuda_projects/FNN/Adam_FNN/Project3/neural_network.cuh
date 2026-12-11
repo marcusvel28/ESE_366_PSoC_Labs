@@ -3,11 +3,12 @@
 // File Name : "neural_network.cuh"
 // Title : neural_network
 // Date : 11/09/2026
-// Version : 1.0
+// Version : 1.1
 // Target Hardware : NVIDIA Jetson Orin Nano
 // Author : Adam Roccanova
 //
 // Revision History : Initial version
+//                    1.1 - input_host + nn_join() for CPU-mapped nodes (Project 3)
 //
 //
 //**************************************************************************
@@ -24,6 +25,7 @@ typedef struct {
     int    batch_size;
     float  lr;
     const float *input;     // device pointer to the current batch (set before each step)
+    const float *input_host;// host copy of the same batch (only read by a CPU-mapped input transpose)
 
     float **weights;        // weights[i]: layer_sizes[i]   x layer_sizes[i+1]
     float **bias;           // bias[i]   : layer_sizes[i+1]
@@ -39,6 +41,9 @@ Neural_Network nn_create(const int *sizes, int num_layers, int batch, float lr);
 
 // Release all GPU and host memory owned by the network.
 void nn_free(Neural_Network nn);
+
+// Make the default stream wait for all CPU-stream work issued so far (call before timing / reading results).
+void nn_join(void);
 
 // Forward pass. Set nn.input to the batch first.
 void forward_propagation(Neural_Network nn);
